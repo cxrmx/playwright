@@ -14,12 +14,12 @@ class Registration2(BasePage):
         self.inn_field = page.get_by_role("textbox", name="XXXXXXXXXX")
         self.submit_button = page.get_by_role("button", name="Продовжити")
 
-    def fill_information(self, passport_series, passport_number, passport_issued_by, date_of_issue, month_of_issue, year_of_issue):
+    def fill_information(self, passport_series, passport_number, passport_issued_by, date_of_issue, month_of_issue, year_of_issue, dob_date):
         self.passport_series_field.fill(passport_series)
         self.passport_number_field.fill(passport_number)
         self.passport_issued_by_field.fill(passport_issued_by)
         self.date_of_issue_field.fill(date_of_issue)
         self.month_of_issue_field.fill(month_of_issue)
         self.year_of_issue_field.fill(year_of_issue)
-        self.inn_field.fill(InnGenerator(self.page).get_inn("01.01.1995"))
+        self.inn_field.fill(InnGenerator(self.page).get_inn(dob_date))
         self.submit_button.click()

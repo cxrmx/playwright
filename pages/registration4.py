@@ -1,6 +1,6 @@
 from pages.base_page import BasePage
 
-class Step4(BasePage):
+class Registration4(BasePage):
     def __init__(self, page):
         super().__init__(page)
 

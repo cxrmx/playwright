@@ -15,10 +15,10 @@ class Registration1_5(BasePage):
         self.submit_button = page.get_by_role("button", name="Зареєструватись")
 
     def fill_information(self, lastname, name, surname, dob_day, dob_month, dob_year):
-        self.lastname.fill("Автоматизований")
-        self.name.fill("Василь")
-        self.surname.fill("Васильович")
-        self.dob_day.fill("11")
-        self.dob_month.fill("11")
-        self.dob_year.fill("2000")
+        self.lastname.fill(lastname)
+        self.name.fill(name)
+        self.surname.fill(surname)
+        self.dob_day.fill(dob_day)
+        self.dob_month.fill(dob_month)
+        self.dob_year.fill(dob_year)
         self.submit_button.click()

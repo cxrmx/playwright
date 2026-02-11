@@ -9,6 +9,7 @@ class Registration3(BasePage):
         self.street_field = page.locator("div").filter(has_text=re.compile(r"^Вулиця$")).locator("#list")
         self.house_field = page.locator("div").filter(has_text=re.compile(r"^Дім$")).get_by_role("textbox")
         self.flat_field = page.locator("div").filter(has_text=re.compile(r"^Квартира$")).get_by_role("textbox")
+        self.submit_button = page.get_by_role("button", name="Продовжити")
 
 
     def fill_information(self, city, street, house, flat):
@@ -17,4 +18,4 @@ class Registration3(BasePage):
         self.street_field.fill(street)
         self.house_field.fill(house)
         self.flat_field.fill(flat)
-        self.submit_button = page.get_by_role("button", name="Продовжити")
+        self.submit_button.click()
