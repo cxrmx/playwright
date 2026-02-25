@@ -1,5 +1,6 @@
 from pages.base_page import BasePage
 from pages.inn_generator import InnGenerator
+import re
 
 class Registration2(BasePage):
     def __init__(self, page):
@@ -21,5 +22,6 @@ class Registration2(BasePage):
         self.date_of_issue_field.fill(date_of_issue)
         self.month_of_issue_field.fill(month_of_issue)
         self.year_of_issue_field.fill(year_of_issue)
-        self.inn_field.fill(InnGenerator(self.page).get_inn(dob_date))
+        inn = InnGenerator(self.page).get_inn(dob_date)
+        self.inn_field.fill(inn)
         self.submit_button.click()

@@ -1,16 +1,17 @@
 from pages.base_page import BasePage
+import re
 
 class Registration1_5(BasePage):
     def __init__(self, page):
         super().__init__(page)
 
-        self.lastname = page.locator("div").filter(has_text=re.compile(r"^Прізвище$")).get_by_role("textbox")
-        self.name = page.locator("div").filter(has_text=re.compile(r"^Ім’я$")).get_by_role("textbox")
-        self.surname = page.locator("div").filter(has_text=re.compile(r"^Ім’я$")).get_by_role("textbox")
+        self.lastname = page.locator('input[formcontrolname="lastName"]')
+        self.name = page.locator('input[formcontrolname="firstName"]')
+        self.surname = page.locator('input[formcontrolname="fathersName"]')
 
-        self.dob_day = page.get_by_role("textbox", name="Число")
-        self.dob_month = page.get_by_role("textbox", name="Місяць")
-        self.dob_year = page.get_by_role("textbox", name="Місяць")
+        self.dob_day = page.locator('input[name="dobDay"]')
+        self.dob_month = page.locator('input[name="dobMonth"]')
+        self.dob_year = page.locator('input[name="dobYear"]')
 
         self.submit_button = page.get_by_role("button", name="Зареєструватись")
 

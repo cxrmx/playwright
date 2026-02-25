@@ -12,8 +12,21 @@ class InnGenerator(BasePage):
         # self.copy_button = page.get_by_role("button", name="copy")
 
     def get_inn(self, dob: str)-> str:
+        return_url = self.page.url
         self.page.goto(self.web_addr)
         self.dob_field.fill(dob)
         self.generate_button.click()
-        inn = self.inn_field.inner_text()
+
+        self.inn_field.wait_for(state="visible")
+        inn = self.inn_field.input_value()
+        if not inn:
+            self.page.wait_for_function(
+                "() => {" +
+                "    const el = document.querySelector('[aria-label=\"result copy\"], [name=\"result copy\"], input');" +
+                "    return el && 'value' in el && String(el.value || '').trim().length > 0;" +
+                "}"
+            )
+            inn = self.inn_field.input_value()
+
+        self.page.goto(return_url)
         return inn

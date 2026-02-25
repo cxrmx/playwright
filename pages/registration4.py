@@ -1,4 +1,5 @@
 from pages.base_page import BasePage
+import re
 
 class Registration4(BasePage):
     def __init__(self, page):
@@ -12,7 +13,7 @@ class Registration4(BasePage):
         self.monthly_expenses_field = page.locator("div").filter(has_text=re.compile(r"^Щомісячні витратигрн$")).get_by_role("textbox")
         self.client_is_military_radio_button = page.get_by_text("Ні", exact=True)
         self.client_spouse_is_military_radio_button = page.get_by_text("Ні", exact=True)
-        self.client_works_abroad_radio_button = pageget_by_text("Ні", exact=True)
+        self.client_works_abroad_radio_button = page.get_by_text("Ні", exact=True)
         self.email_field = page.locator("#list")
         self.submit_button = page.get_by_role("button", name="Продовжити")
 
